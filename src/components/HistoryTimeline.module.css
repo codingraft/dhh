@@ -1,0 +1,347 @@
+.timelineContainer {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem 1rem;
+}
+
+/* Year Navigation Rail */
+.yearRail {
+    position: fixed;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 50;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(8px);
+    padding: 1rem 0.75rem;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.railDot {
+    background: none;
+    border: none;
+    color: #555;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    padding: 0.4rem 0.5rem;
+    border-radius: 6px;
+    position: relative;
+}
+
+.railDot:hover,
+.railDot.active {
+    color: var(--primary);
+    background: rgba(196, 255, 13, 0.1);
+}
+
+.railDot span {
+    display: block;
+}
+
+/* Progress Line */
+.progressBar {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(-50%);
+    z-index: 0;
+    border-radius: 100px;
+}
+
+.progressFill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, var(--primary), var(--accent));
+    transform-origin: top;
+    border-radius: 100px;
+}
+
+/* Timeline Item */
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4rem;
+    margin-bottom: 6rem;
+    position: relative;
+    z-index: 1;
+}
+
+.item:last-child {
+    margin-bottom: 0;
+}
+
+/* Center Dot */
+.item::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    background: var(--primary);
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: 0 0 20px rgba(196, 255, 13, 0.5);
+}
+
+/* Content Card */
+.content {
+    width: 45%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.content:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.12);
+    transform: translateY(-5px);
+    cursor: pointer;
+}
+
+.content:hover::before {
+    opacity: 1;
+}
+
+/* Typography */
+.year {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 800;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    background: rgba(196, 255, 13, 0.1);
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #fff;
+    line-height: 1.2;
+}
+
+.artist {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.description {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #999;
+}
+
+.readMore {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-weight: 600;
+    margin-top: 1.25rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    transition: gap 0.2s;
+}
+
+.readMore:hover {
+    gap: 0.75rem;
+}
+
+/* Visual / Image */
+.visual {
+    width: 45%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+}
+
+.imagePlaceholder {
+    width: 100%;
+    aspect-ratio: 16/10;
+    background: #0a0a0a;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 2rem;
+    background: linear-gradient(135deg, rgba(20, 20, 20, 1) 0%, rgba(40, 40, 40, 1) 100%);
+}
+
+.placeholderText {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    text-align: center;
+    padding: 1rem;
+    width: 100%;
+}
+
+.placeholderText span:first-child {
+    line-height: 1;
+    margin-bottom: 0.25rem;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.visual:hover .placeholderText {
+    opacity: 1;
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+}
+
+.visual:hover .imagePlaceholder {
+    transform: scale(1.02);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+.connector {
+    display: none;
+}
+
+/* Alternating Layout */
+.left .content {
+    order: 1;
+    text-align: right;
+}
+
+.left .readMore {
+    justify-content: flex-end;
+}
+
+.left .visual {
+    order: 2;
+}
+
+.right .content {
+    order: 2;
+    text-align: left;
+}
+
+.right .visual {
+    order: 1;
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+    .yearRail {
+        right: 1rem;
+        padding: 0.5rem;
+    }
+
+    .railDot {
+        font-size: 0.65rem;
+        padding: 0.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .timelineContainer {
+        padding: 1rem;
+    }
+
+    .yearRail {
+        display: none;
+    }
+
+    .progressBar {
+        left: 12px;
+    }
+
+    .item {
+        flex-direction: column;
+        margin-bottom: 3rem;
+        gap: 1rem;
+    }
+
+    .item::before {
+        left: 12px;
+        top: 0;
+        transform: translate(-50%, 0);
+        width: 12px;
+        height: 12px;
+    }
+
+    .content {
+        width: 100%;
+        margin-left: 2rem;
+        text-align: left !important;
+        order: 2 !important;
+        padding: 1.5rem;
+    }
+
+    .left .readMore {
+        justify-content: flex-start;
+    }
+
+    .visual {
+        width: 100%;
+        margin-left: 2rem;
+        order: 1 !important;
+    }
+
+    .imagePlaceholder {
+        aspect-ratio: 16/9;
+    }
+
+    .year {
+        font-size: 0.8rem;
+    }
+
+    .title {
+        font-size: 1.3rem;
+    }
+
+    .artist {
+        font-size: 0.75rem;
+    }
+
+    .description {
+        font-size: 0.9rem;
+    }
+}
